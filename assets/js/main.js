@@ -1,7 +1,7 @@
 // Where the email goes. Paste a form endpoint (Formspree, Buttondown,
 // Mailchimp) here and the page posts to it. Left empty, the form opens
 // the visitor's mail client instead, so the page works on day one.
-var FORM_ENDPOINT = '';
+var FORM_ENDPOINT = 'https://formspree.io/f/mkjwenge';
 var FALLBACK_EMAIL = 'hello@fhapp.co';
 
 var form = document.getElementById('signup');
