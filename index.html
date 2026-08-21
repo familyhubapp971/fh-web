@@ -41,7 +41,6 @@
 
     <header class="site-header shell">
       <span class="wordmark">FamilyHub</span>
-      <button type="button" class="btn" id="jump">Get early access</button>
     </header>
 
     <main class="shell">
@@ -71,6 +70,19 @@
         <p class="note">One email when we open the doors. No spam, and you can leave any time.</p>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
+
+      <div class="confirm" id="confirm" role="status" aria-live="polite" tabindex="-1" hidden>
+        <div class="confirm-head">
+          <span class="confirm-emoji" aria-hidden="true">🎉</span>
+          <p class="confirm-title font-heading">You're on the list</p>
+        </div>
+        <div class="confirm-body">
+          <p class="confirm-text">
+            We'll send one email to <strong class="confirm-email" id="confirm-email"></strong>
+            the moment FamilyHub opens its doors. Nothing else, we promise.
+          </p>
+        </div>
+      </div>
 
       <p class="trust">Built for families in the UAE, UK &amp; US</p>
 

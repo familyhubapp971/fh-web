@@ -339,6 +339,102 @@ input[type='email']::placeholder {
   color: #fda4af;
 }
 
+/* ---------- signup confirmation (mirrors the .pillar card treatment) ---------- */
+.confirm {
+  width: 100%;
+  max-width: 32rem;
+  overflow: hidden;
+  color: #000;
+  background: #f7fee7;
+  border: 2px solid #000;
+  border-left-width: 6px;
+  border-left-color: #22c55e;
+  border-radius: 0.75rem;
+  box-shadow: var(--neo-lg);
+}
+
+.confirm[hidden] {
+  display: none;
+}
+
+.confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  background: #d9f99d;
+  border-bottom: 2px solid #000;
+}
+
+.confirm-emoji {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.confirm-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.confirm-body {
+  padding: 0.875rem;
+}
+
+.confirm-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+/* Long addresses must not push the card wider than a 320px viewport. */
+.confirm-email {
+  color: #000;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 480px) {
+  .confirm-head {
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .confirm-emoji {
+    font-size: 1.5rem;
+  }
+
+  .confirm-title {
+    font-size: 1.25rem;
+  }
+
+  .confirm-body {
+    padding: 1rem;
+  }
+
+  .confirm-text {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirm {
+    animation: confirm-in 0.25s ease-out both;
+  }
+
+  @keyframes confirm-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 .trust {
   margin: 0;
   font-size: 0.875rem;

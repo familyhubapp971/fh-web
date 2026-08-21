@@ -8,15 +8,22 @@ var form = document.getElementById('signup');
 var input = document.getElementById('email');
 var button = document.getElementById('submit');
 var status = document.getElementById('status');
-
-document.getElementById('jump').addEventListener('click', function () {
-  input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  input.focus({ preventScroll: true });
-});
+var confirmBox = document.getElementById('confirm');
+var confirmEmail = document.getElementById('confirm-email');
 
 function say(message, kind) {
   status.textContent = message;
   status.className = 'status ' + kind;
+}
+
+// Replace the form with the confirmation card, then move focus to it so
+// screen readers announce the result rather than leaving the user on a
+// control that has vanished.
+function showConfirmation(email) {
+  confirmEmail.textContent = email;
+  form.hidden = true;
+  confirmBox.hidden = false;
+  confirmBox.focus();
 }
 
 form.addEventListener('submit', function (event) {
@@ -51,8 +58,7 @@ form.addEventListener('submit', function (event) {
   })
     .then(function (response) {
       if (!response.ok) throw new Error('bad status');
-      form.reset();
-      say('You are on the list. We will be in touch.', 'ok');
+      showConfirmation(email);
     })
     .catch(function () {
       say('That did not send. Try again, or email ' + FALLBACK_EMAIL + '.', 'err');
