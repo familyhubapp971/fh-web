@@ -19,6 +19,13 @@
 
 	root * /srv
 	encode gzip
+
+	# The asset filenames are not content-hashed, so a cached copy at the CDN
+	# outlives the deploy that replaced it. Revalidate on every request: the
+	# whole site is a few KB, and serving a stale page costs more than the
+	# round trip. Remove this if the assets ever get versioned filenames.
+	header Cache-Control "public, max-age=0, must-revalidate"
+
 	file_server
 
 	# Serve the announcement page for any unknown path rather than a bare 404
