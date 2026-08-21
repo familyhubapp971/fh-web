@@ -12,6 +12,7 @@ var confirmBox = document.getElementById('confirm');
 var confirmEmail = document.getElementById('confirm-email');
 var shareBtn = document.getElementById('share');
 var shareStatus = document.getElementById('share-status');
+var closeBtn = document.getElementById('confirm-close');
 
 // A CDN caches this file and the HTML independently, so a visitor can get
 // this script from one deploy and the markup from another. When that
@@ -33,6 +34,21 @@ function showConfirmation(email) {
   form.hidden = true;
   confirmBox.hidden = false;
   confirmBox.focus();
+}
+
+// Dismissing brings the form back rather than leaving a gap, so a second
+// person in the household can add their address, and the page returns to
+// the height it had before submitting.
+function dismissConfirmation() {
+  confirmBox.hidden = true;
+  if (shareStatus) shareStatus.textContent = '';
+  form.hidden = false;
+  form.reset();
+  if (status) {
+    status.textContent = '';
+    status.className = 'status';
+  }
+  input.focus();
 }
 
 if (form && input && button && status) {
@@ -110,5 +126,13 @@ if (shareBtn && shareStatus) {
     }
 
     shareStatus.textContent = 'Copy this link: ' + share.url;
+  });
+}
+
+if (closeBtn && confirmBox && form && input) {
+  closeBtn.addEventListener('click', dismissConfirmation);
+
+  confirmBox.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') dismissConfirmation();
   });
 }

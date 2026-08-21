@@ -75,43 +75,17 @@
         <div class="confirm-head">
           <span class="confirm-emoji" aria-hidden="true">🎉</span>
           <p class="confirm-title font-heading">You're on the list</p>
+          <button type="button" class="confirm-share-btn" id="share">Tell another family</button>
+          <button type="button" class="confirm-close" id="confirm-close" aria-label="Close confirmation">
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
-
         <div class="confirm-body">
           <p class="confirm-text">
-            We'll write to <strong class="confirm-email" id="confirm-email"></strong>. Here's what
-            happens between now and then.
+            You're in first. We'll email <strong class="confirm-email" id="confirm-email"></strong>
+            when early access opens.
           </p>
-
-          <ol class="confirm-steps">
-            <li class="confirm-step">
-              <span class="confirm-step-icon" aria-hidden="true">🔨</span>
-              <span class="confirm-step-text">
-                <strong>We keep building.</strong> One calendar, tasks that stick, and a daily bit
-                of learning, all in one calm place.
-              </span>
-            </li>
-            <li class="confirm-step">
-              <span class="confirm-step-icon" aria-hidden="true">🚪</span>
-              <span class="confirm-step-text">
-                <strong>You get in first.</strong> Early access opens to this list before anyone
-                else hears about it.
-              </span>
-            </li>
-            <li class="confirm-step">
-              <span class="confirm-step-icon" aria-hidden="true">✉️</span>
-              <span class="confirm-step-text">
-                <strong>One email. That's it.</strong> Nothing from us until there's something
-                real to open.
-              </span>
-            </li>
-          </ol>
-
-          <div class="confirm-share">
-            <p class="confirm-share-text">Know another family drowning in group chats?</p>
-            <button type="button" class="btn confirm-share-btn" id="share">Share FamilyHub</button>
-            <p class="confirm-share-status" id="share-status" role="status" aria-live="polite"></p>
-          </div>
+          <p class="confirm-share-status" id="share-status" role="status" aria-live="polite"></p>
         </div>
       </div>
 
