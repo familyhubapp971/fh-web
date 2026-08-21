@@ -10,6 +10,15 @@ var button = document.getElementById('submit');
 var status = document.getElementById('status');
 var confirmBox = document.getElementById('confirm');
 var confirmEmail = document.getElementById('confirm-email');
+var shareBtn = document.getElementById('share');
+var shareStatus = document.getElementById('share-status');
+
+// A CDN caches this file and the HTML independently, so a visitor can get
+// this script from one deploy and the markup from another. When that
+// happens an element referenced here may not exist. Check before wiring
+// anything up: an uncaught error here stops the whole file, and a form
+// with no submit handler quietly falls back to a native GET, which posts
+// the address into the URL bar and captures nothing.
 
 function say(message, kind) {
   status.textContent = message;
@@ -26,44 +35,80 @@ function showConfirmation(email) {
   confirmBox.focus();
 }
 
-form.addEventListener('submit', function (event) {
-  event.preventDefault();
-  var email = input.value.trim();
+if (form && input && button && status) {
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = input.value.trim();
 
-  if (!email || !input.checkValidity()) {
-    say('That email does not look right. Mind checking it?', 'err');
-    input.focus();
-    return;
-  }
+    if (!email || !input.checkValidity()) {
+      say('That email does not look right. Mind checking it?', 'err');
+      input.focus();
+      return;
+    }
 
-  if (!FORM_ENDPOINT) {
-    window.location.href =
-      'mailto:' +
-      FALLBACK_EMAIL +
-      '?subject=' +
-      encodeURIComponent('Early access please') +
-      '&body=' +
-      encodeURIComponent('Add me to the FamilyHub list: ' + email);
-    say('Opening your email app so you can send it over.', 'ok');
-    return;
-  }
+    if (!FORM_ENDPOINT) {
+      window.location.href =
+        'mailto:' +
+        FALLBACK_EMAIL +
+        '?subject=' +
+        encodeURIComponent('Early access please') +
+        '&body=' +
+        encodeURIComponent('Add me to the FamilyHub list: ' + email);
+      say('Opening your email app so you can send it over.', 'ok');
+      return;
+    }
 
-  button.disabled = true;
-  say('Sending...', 'ok');
+    button.disabled = true;
+    say('Sending...', 'ok');
 
-  fetch(FORM_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ email: email }),
-  })
-    .then(function (response) {
-      if (!response.ok) throw new Error('bad status');
-      showConfirmation(email);
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: email }),
     })
-    .catch(function () {
-      say('That did not send. Try again, or email ' + FALLBACK_EMAIL + '.', 'err');
-    })
-    .then(function () {
-      button.disabled = false;
-    });
-});
+      .then(function (response) {
+        if (!response.ok) throw new Error('bad status');
+        showConfirmation(email);
+      })
+      .catch(function () {
+        say('That did not send. Try again, or email ' + FALLBACK_EMAIL + '.', 'err');
+      })
+      .then(function () {
+        button.disabled = false;
+      });
+  });
+}
+
+// Share sheet on phones, clipboard everywhere else. Both can be refused
+// (permission denied, or the user dismissing the sheet), so neither path
+// is allowed to leave the button looking broken.
+if (shareBtn && shareStatus) {
+  shareBtn.addEventListener('click', function () {
+    var share = {
+      title: 'FamilyHub',
+      text: 'Your whole family, finally in sync. I just joined the early access list.',
+      url: 'https://fhapp.co/',
+    };
+
+    if (navigator.share) {
+      navigator.share(share).catch(function () {
+        /* Dismissing the share sheet is a normal choice, not an error. */
+      });
+      return;
+    }
+
+    if (navigator.clipboard) {
+      navigator.clipboard
+        .writeText(share.url)
+        .then(function () {
+          shareStatus.textContent = 'Link copied. Thank you.';
+        })
+        .catch(function () {
+          shareStatus.textContent = 'Copy this link: ' + share.url;
+        });
+      return;
+    }
+
+    shareStatus.textContent = 'Copy this link: ' + share.url;
+  });
+}
