@@ -1,0 +1,7 @@
+# Local secrets. Never commit: this repository is public.
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
