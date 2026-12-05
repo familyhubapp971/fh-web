@@ -245,7 +245,8 @@ h1 {
   font-size: 1.875rem;
   line-height: 1.15;
   color: var(--yellow-300);
-  max-width: 20ch;
+  max-width: 24ch;
+  text-wrap: balance;
 }
 
 @media (min-width: 768px) {
@@ -494,6 +495,63 @@ input[type='email']::placeholder {
       transform: none;
     }
   }
+}
+
+/* ---------- lead points (FHS-852) ---------- */
+.leads {
+  list-style: none;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .leads {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--kingdom-800);
+  border: 2px solid #000;
+  border-radius: 0.75rem;
+  box-shadow: var(--neo);
+}
+
+.lead-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--yellow-300);
+  border: 2px solid #000;
+  border-radius: 999px;
+}
+
+.lead h2 {
+  margin: 0;
+  font-family: 'Fredoka One', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--yellow-300);
+}
+
+.lead p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--purple-100);
 }
 
 .trust {
